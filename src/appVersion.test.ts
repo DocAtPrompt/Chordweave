@@ -15,7 +15,7 @@ function cargoPackage(): string {
 
 describe("Version und Lizenz", () => {
   it("Version der App = package.json", () => {
-    expect(APP_VERSION).toBe("0.9.0");
+    expect(APP_VERSION).toBe("0.9.1");
     expect(APP_VERSION).toBe(pkg.version);
   });
 

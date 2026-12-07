@@ -110,13 +110,13 @@
 
 <style>
   .ref { font-size: var(--fs-md); font-weight: 600; margin: 0 0 var(--sp-2); }
-  .all { float: right; display: flex; gap: var(--sp-1); align-items: center; font-weight: 400; cursor: pointer; }
+  .all { margin-left: auto; display: flex; gap: var(--sp-1); align-items: center; font-weight: 400; cursor: pointer; }
   .tier { margin-bottom: var(--sp-3); }
-  h3 { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); margin: 0 0 var(--sp-1); }
+  h3 { display: flex; align-items: baseline; gap: 0.3em; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); margin: 0 0 var(--sp-1); }
   .count { font-weight: 400; opacity: 0.7; font-variant-numeric: tabular-nums; }
   .none { font-size: var(--fs-sm); color: var(--muted); opacity: 0.7; margin: 0; }
-  /* Ab 5 Einträgen scrollt der Abschnitt in sich (Platz für ca. 4 Einträge). */
-  .list { list-style: none; margin: 0; padding: 0 2px 0 0; display: flex; flex-direction: column; gap: var(--sp-1); max-height: 196px; overflow-y: auto; }
+  /* Keine eigene Scrollfläche: die Spalte bzw. der Reiterbereich scrollt als Ganzes. */
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
   .entry { display: flex; flex-direction: column; align-items: flex-start; width: 100%; text-align: left; padding: 5px 9px; border-width: 1px; }
   .head { display: flex; gap: 6px; align-items: baseline; }
   .sym { font-family: var(--font-chord); font-weight: 600; font-size: var(--fs-lg); }

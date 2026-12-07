@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { render } from "svelte/server";
+import { APP_VERSION } from "../appVersion";
 import { ISSUES_URL, KOFI_URL, REPO_URL } from "../links";
 import { SAMPLE_SOURCES, THIRD_PARTY } from "./thirdParty";
 import AboutDialog from "./AboutDialog.svelte";
@@ -38,12 +39,12 @@ describe("Über Chordweave", () => {
 
   it("Version, Copyright und Lizenz je Sprache", () => {
     const de = text(open("de"));
-    expect(de).toContain("0.9.0");
+    expect(de).toContain(`Version ${APP_VERSION}`);
     expect(de).toContain("Copyright © 2026 DocAtPrompt");
     expect(de).toContain("GPL");
     expect(de).toContain("oder später");
     const en = text(open("en"));
-    expect(en).toContain("0.9.0");
+    expect(en).toContain(`Version ${APP_VERSION}`);
     expect(en).toContain("Copyright © 2026 DocAtPrompt");
     expect(en).toContain("GPL");
     expect(en).toContain("or later");
