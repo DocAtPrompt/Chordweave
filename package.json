@@ -1,0 +1,39 @@
+{
+  "name": "chordweave",
+  "private": true,
+  "version": "0.9.0",
+  "license": "GPL-3.0-or-later",
+  "author": "DocAtPrompt",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "app:dev": "node scripts/app.mjs dev",
+    "app:build": "node scripts/app.mjs build",
+    "tauri": "tauri",
+    "licenses": "node scripts/third-party.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@tauri-apps/cli": "2.12.1",
+    "svelte": "^5.57.1",
+    "svelte-check": "^4.7.6",
+    "typescript": "~5.9",
+    "vite": "^8.3.1",
+    "vitest": "^5.0.3"
+  },
+  "dependencies": {
+    "@crabnebula/tauri-plugin-drag": "2.1.0",
+    "@tauri-apps/api": "2.12.1",
+    "@tauri-apps/plugin-dialog": "2.8.1",
+    "@tauri-apps/plugin-opener": "2.7.0",
+    "@tonejs/midi": "^2.0.28",
+    "smplr": "^1.1.0",
+    "tonal": "6.4.3",
+    "tone": "^15.1.22",
+    "vexflow": "5.0.0"
+  }
+}

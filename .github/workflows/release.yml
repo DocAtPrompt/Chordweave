@@ -1,0 +1,189 @@
+# Release: beim Push eines Tags „v*“ testen, Mac-App (Universal, Apple Silicon und Intel) und Windows-Installer bauen,
+# die Web-Fassung auf GitHub Pages veröffentlichen und das GitHub-Release als Entwurf anlegen.
+# Wiederholen: Actions → „Release“ → „Run workflow“ mit dem Tag als Ref.
+# Release: on a pushed tag "v*", test, build the macOS app (universal) and the Windows installer, publish the web
+# version to GitHub Pages and create the GitHub release as a draft.
+# Einrichten: die Umgebung „github-pages“ (Settings → Environments) braucht für Tags die Regel „v*“, sonst lehnt GitHub
+# das Deployment ab – sie wird beim Einrichten von Pages gesetzt. · Setup: the "github-pages" environment needs the
+# deployment tag rule "v*".
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Läufe zum selben Tag nacheinander (ein wiederholter Lauf ersetzt den Entwurf des vorigen).
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: github.repository == 'DocAtPrompt/Chordweave'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run check
+
+  mac:
+    if: github.repository == 'DocAtPrompt/Chordweave'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      # Disk-Image nur hier (lokal baut `npm run app:build` nur die App).
+      - run: node scripts/app.mjs build --target universal-apple-darwin --bundles app,dmg
+        env:
+          # Absolut (die Tauri-CLI ruft cargo aus src-tauri auf).
+          CARGO_TARGET_DIR: ${{ github.workspace }}/src-tauri/target
+      - name: Disk-Image prüfen
+        run: |
+          version=$(node -p "require('./package.json').version")
+          test -f "release/Chordweave_${version}_universal.dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Chordweave-macOS
+          path: release/*_universal.dmg
+          if-no-files-found: error
+
+  windows:
+    if: github.repository == 'DocAtPrompt/Chordweave'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npm test
+      - run: npm run app:build
+        env:
+          # Absolut (die Tauri-CLI ruft cargo aus src-tauri auf).
+          CARGO_TARGET_DIR: ${{ github.workspace }}/src-tauri/target
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Chordweave-Windows
+          path: release/*.exe
+          if-no-files-found: error
+
+  pages:
+    if: github.repository == 'DocAtPrompt/Chordweave'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          CHORDWEAVE_BASE: /Chordweave/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  release:
+    # Nur für einen Tag (bei „Run workflow“ den Tag als Ref wählen).
+    if: github.repository == 'DocAtPrompt/Chordweave' && startsWith(github.ref, 'refs/tags/v')
+    needs: [test, mac, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Version prüfen, Release-Text aus CHANGELOG.md
+        id: notes
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          node --input-type=commonjs <<'EOF'
+          const fs = require("fs");
+          const version = process.env.TAG.replace(/^v/, "");
+          const pkg = JSON.parse(fs.readFileSync("package.json", "utf8")).version;
+          if (pkg !== version) {
+            console.error(`Tag ${process.env.TAG} passt nicht zur Version ${pkg} in package.json`);
+            process.exit(1);
+          }
+          const lines = fs.readFileSync("CHANGELOG.md", "utf8").split("\n");
+          const start = lines.findIndex((l) => l.startsWith(`## ${version} `) || l.trim() === `## ${version}`);
+          if (start < 0) {
+            console.error(`CHANGELOG.md: kein Abschnitt „## ${version}“`);
+            process.exit(1);
+          }
+          let end = lines.findIndex((l, i) => i > start && l.startsWith("## "));
+          if (end < 0) end = lines.length;
+          fs.writeFileSync("release-notes.md", lines.slice(start + 1, end).join("\n").trim() + "\n");
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `version=${version}\n`);
+          EOF
+      # Ein wiederholter Lauf ersetzt den Entwurf zum selben Tag: die Release-Action findet Entwürfe nicht zuverlässig über
+      # den Tag und legte sonst einen zweiten an. Löschen und neu anlegen (statt Dateien zu ersetzen) bringt auch Text
+      # und Pre-release-Kennzeichen auf den neuen Stand und lässt keine alten Dateien zurück. Ein veröffentlichtes
+      # Release wird nie angefasst: dann bricht der Lauf ab (Fehler werden mit der nächsten Patch-Version behoben).
+      - name: Vorhandenen Entwurf ersetzen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh api --paginate "repos/${GITHUB_REPOSITORY}/releases" \
+            --jq '.[] | select(.tag_name == env.TAG) | "\(.id) \(.draft)"' > existing.txt
+          if grep -q " false$" existing.txt; then
+            echo "Release ${TAG} ist schon veröffentlicht – wird nicht überschrieben." >&2
+            exit 1
+          fi
+          while read -r id draft; do
+            echo "Entwurf ${id} zu ${TAG} wird ersetzt."
+            gh api -X DELETE "repos/${GITHUB_REPOSITORY}/releases/${id}"
+          done < existing.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Chordweave ${{ steps.notes.outputs.version }}
+          draft: true
+          prerelease: ${{ startsWith(github.ref_name, 'v0.') || contains(github.ref_name, '-') }}
+          body_path: release-notes.md
+          files: |
+            artifacts/*.dmg
+            artifacts/*.exe
+          fail_on_unmatched_files: true

@@ -1,0 +1,28 @@
+name: Feature request · Wunsch
+description: An idea for Chordweave. · Eine Idee für Chordweave.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the idea! English or German, whichever you prefer.
+        Danke für die Idee! Gern auf Englisch oder Deutsch.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like? · Was wünschst du dir?
+      description: Describe the feature as you would use it. · Beschreibe die Funktion so, wie du sie nutzen würdest.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Musical situation · Musikalische Situation
+      description: When would it help you – style, setup, workflow? · Wann hilft sie dir – Stil, Aufbau, Arbeitsweise?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: How do you do it today? · Wie machst du es heute?
+      description: Workarounds or other tools, if any. · Umwege oder andere Programme, falls vorhanden.

@@ -1,0 +1,36 @@
+[package]
+name = "chordweave"
+version = "0.9.0"
+description = "Build, analyse and play chord progressions and send them to your DAW via MIDI"
+authors = ["DocAtPrompt"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/DocAtPrompt/Chordweave"
+edition = "2024"
+rust-version = "1.90"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "chordweave_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "=2.7.1", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "=2.12.1", features = [] }
+tauri-plugin-window-state = "=2.5.0"
+tauri-plugin-dialog = "=2.8.1"
+tauri-plugin-opener = "=2.7.0"
+tauri-plugin-drag = "=2.1.1"
+tauri-plugin-single-instance = "=2.5.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+coremidi-sys = "=3.2.1"
+core-foundation-sys = "0.8.7"
+libc = "0.2"
+objc2-foundation = { version = "0.3", features = ["NSProcessInfo", "NSString"] }

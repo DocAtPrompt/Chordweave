@@ -1,0 +1,42 @@
+{
+  "bundle": {
+    "targets": [
+      "app"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "chordweave"
+        ],
+        "name": "Chordweave Project",
+        "description": "Chordweave Project",
+        "role": "Editor",
+        "rank": "Owner",
+        "exportedType": {
+          "identifier": "io.github.docatprompt.chordweave.project",
+          "conformsTo": [
+            "public.json"
+          ]
+        }
+      },
+      {
+        "ext": [
+          "json"
+        ],
+        "contentTypes": [
+          "public.json"
+        ],
+        "name": "JSON",
+        "role": "Editor",
+        "rank": "Alternate"
+      }
+    ],
+    "macOS": {
+      "signingIdentity": "-",
+      "files": {
+        "Resources/de.lproj/InfoPlist.strings": "macos/de.lproj/InfoPlist.strings",
+        "Resources/en.lproj/InfoPlist.strings": "macos/en.lproj/InfoPlist.strings"
+      }
+    }
+  }
+}

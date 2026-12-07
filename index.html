@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chordweave</title>
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <script>
+      // Theme und Sprache vor dem Start setzen (kein Aufblitzen). Logik wie ui/uiSettings.ts parseUiSettings/resolveTheme:
+      // „auto“ fragt nach dunkel; trifft das nicht zu, hell; ohne matchMedia dunkel. Unlesbarer Speicher = „auto“.
+      (function () {
+        var s = {};
+        try {
+          s = JSON.parse(localStorage.getItem("chord-progressions:ui") || "{}") || {};
+        } catch (e) {}
+        var theme = s.theme === "light" || s.theme === "dark" ? s.theme : "auto";
+        if (theme === "auto") {
+          theme = "dark";
+          try {
+            if (window.matchMedia("(prefers-color-scheme: dark)").matches === false) theme = "light";
+          } catch (e) {}
+        }
+        document.documentElement.dataset.theme = theme;
+        if (s.locale === "de" || s.locale === "en") document.documentElement.lang = s.locale;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

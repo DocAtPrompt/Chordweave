@@ -1,0 +1,69 @@
+name: Bug report · Fehlerbericht
+description: Something does not work as expected. · Etwas funktioniert nicht wie erwartet.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting! English or German, whichever you prefer. One problem per issue, please.
+        Danke für die Meldung! Gern auf Englisch oder Deutsch. Bitte ein Problem je Issue.
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition · Fassung
+      options:
+        - Web (browser) · Web (Browser)
+        - macOS app · Mac-App
+        - Windows app · Windows-App
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "⚙ → About Chordweave … · ⚙ → Über Chordweave …"
+      placeholder: "0.9.0"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system · Betriebssystem
+      placeholder: "macOS 15.2 (Apple Silicon), Windows 11, …"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser (web version only) · Browser (nur Web-Fassung)
+      placeholder: "Chrome 131, Edge 131, …"
+  - type: input
+    id: setup
+    attributes:
+      label: DAW / MIDI controller · DAW / MIDI-Controller
+      description: If MIDI is involved. · Falls MIDI beteiligt ist.
+      placeholder: "Ableton Live 12, Arturia KeyStep, none · keiner"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce · Schritte zum Nachvollziehen
+      placeholder: |
+        1. …
+        2. …
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected · Erwartet
+      description: What should have happened? · Was hätte passieren sollen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual · Tatsächlich
+      description: What happened instead? Screenshots or a project file (.chordweave) help. · Was ist stattdessen passiert? Bildschirmfotos oder eine Projektdatei (.chordweave) helfen.
+    validations:
+      required: true

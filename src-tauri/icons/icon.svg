@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E2A6B"/><stop offset="1" stop-color="#1B1847"/></linearGradient>
+<linearGradient id="wk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E6F5"/></linearGradient>
+<clipPath id="keys"><rect x="212" y="236" width="600" height="560" rx="36"/></clipPath>
+</defs>
+<rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+<g clip-path="url(#keys)">
+<rect x="212" y="236" width="600" height="560" fill="#1B1847"/>
+<rect x="212" y="236" width="146" height="560" rx="26" fill="url(#wk)"/>
+<rect x="364" y="236" width="146" height="560" rx="26" fill="url(#wk)"/>
+<rect x="516" y="236" width="146" height="560" rx="26" fill="url(#wk)"/>
+<rect x="668" y="236" width="146" height="560" rx="26" fill="url(#wk)"/>
+</g>
+<path d="M150 610 C 300 470, 420 470, 512 560 C 604 650, 730 650, 874 500" stroke="#5DCAA5" stroke-width="54" fill="none" stroke-linecap="round"/>
+<path d="M150 470 C 300 600, 420 640, 512 560 S 720 420, 874 600" stroke="#F0997B" stroke-width="54" fill="none" stroke-linecap="round"/>
+<g fill="#1B1847">
+<rect x="318" y="236" width="88" height="330" rx="14"/>
+<rect x="622" y="236" width="88" height="330" rx="14"/>
+</g>
+<path d="M453.4 517.2 C 474.1 527.6, 493.6 542.0, 512.0 560.0 C 530.4 578.0, 550.2 592.4, 571.2 602.7" stroke="#5DCAA5" stroke-width="54" fill="none" stroke-linecap="round"/>
+<rect x="470" y="236" width="84" height="250" rx="14" fill="#1B1847"/>
+</svg>

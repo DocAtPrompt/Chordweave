@@ -1,0 +1,499 @@
+/* Eingebettete Schriften (Quellen und Lizenzen in src/assets/fonts/README.md). */
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/InterVariable-subset.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Chordweave Serif";
+  src: url("./assets/fonts/ChordweaveSerif-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/JetBrainsMonoVariable-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+/* Vorzeichen und Notenzeichen: Inter und Source Serif 4 haben kein ♭ ♮ ♯. */
+@font-face {
+  font-family: "Chordweave Music";
+  src: url("./assets/fonts/NotoMusic-accidentals.woff2") format("woff2");
+  unicode-range: U+2669-266F, U+1D12A-1D12B;
+  /* Noto Music zeichnet Vorzeichen klein; an die Versalhöhe von Inter/Serif angleichen. */
+  size-adjust: 125%;
+  /* Gilt für jede Stärke: die Akkordsymbole stehen in 600, sonst fettete der Browser ♭/♯ künstlich nach. */
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/*
+ * Stil „Studio“: dunkles Grafit in drei Stufen, Akzent Bernstein, feste Bedeutungsfarben. `:root` = dunkel (Standard),
+ * `:root[data-theme="light"]` = hell. Komponenten verwenden nur diese Variablen (keine festen Farben); Kontrast-Paare
+ * prüft src/ui/contrast.test.ts in beiden Themes.
+ */
+:root {
+  /* Flächen: Hintergrund, Fläche, Erhöhung (Knöpfe, Listeneinträge), vertieft (Eingabefelder, Anzeigen) */
+  --bg: #1b1d21;
+  --panel: #23262b;
+  --panel-2: #2c3036;
+  --panel-3: #353a41;
+  --field: #18191d;
+  --border: #383d45;
+  --border-strong: #4c525c;
+  --edge: rgba(255, 255, 255, 0.045);
+  --text: #e9e7e3;
+  --muted: #a2a8b1;
+  /* Akzent Bernstein: ▶, gewählte Elemente, Primärknöpfe, Fokus */
+  --accent: #f0a73a;
+  --accent-hover: #f6b95c;
+  --accent-text: #1b1d21;
+  --accent-ink: #f2b04e;
+  --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-ring: color-mix(in srgb, var(--accent) 60%, transparent);
+  /* Bedeutungsfarben (fest): Aufnahme, Tonart, Taktart, Funktionen T/S/D, Reibung, Bass */
+  --rec: #ff6b61;
+  /* gerade aufgenommene Noten: heller als die Reibung (beide sonst gleich rot) */
+  --rec-soft: #ffb3ab;
+  --key-change: #72aaff;
+  --meter-change: #f4874e;
+  --fn-t: #5fcf8f;
+  --fn-s: #efb54e;
+  --fn-d: #ff6d62;
+  --fn-none: #a2a8b1;
+  --friction: #ff6d62;
+  --bass: #b598ff;
+  /* Bass-Taste der Klaviatur (Nicht-Text ≥ 3 gegen die Taste) */
+  --bass-key-white: #6447c4;
+  --bass-key-black: #b598ff;
+  --cat-diatonic-bg: #1d3631;
+  --cat-diatonic-fg: #a3dfc8;
+  --cat-diatonic-line: #3aa67f;
+  --cat-borrowed-bg: #2b2944;
+  --cat-borrowed-fg: #d0cbf5;
+  --cat-borrowed-line: #8a80e0;
+  --cat-dominant-bg: #3f261f;
+  --cat-dominant-fg: #f5c6b4;
+  --cat-dominant-line: #dd6440;
+  --cat-chromatic-bg: #3a311f;
+  --cat-chromatic-fg: #f0d29c;
+  --cat-chromatic-line: #b88c37;
+  --danger: #f0524b;
+  --danger-soft: #ff8c82;
+  --warn: #f2c56b;
+  --ok: #45bb7e;
+  --fit-ok: #45bb7e;
+  --fit-near: #f2d23c;
+  --fit-near-line: #b39d00;
+  --fit-off: #f0524b;
+  --playhead: #f4f2ee;
+  --backdrop: rgba(8, 9, 11, 0.62);
+  --shadow: rgba(0, 0, 0, 0.45);
+  --hover: rgba(255, 255, 255, 0.05);
+  --scroll-thumb: #474d56;
+  /* Gespielte Töne (MIDI-In, Tastatur-Spiel): Cyan, getrennt vom Akzent und vom Tonart-Blau */
+  --played-line: #62d2d9;
+  --key-white: #e6e4df;
+  --key-black: #202328;
+  --key-stroke: #0d0e10;
+  --key-on: #b46a00;
+  --key-on-black: #f0a73a;
+  --key-played: #8fe0e5;
+  --key-played-line: #2ea4ad;
+  --key-clash: #ff8c82;
+  --key-clash-line: #b3261e;
+  --key-clash-stroke: #f0524b;
+  --key-label: #55575c;
+  /* Maße und Schrift – themenunabhängig */
+  --font-ui: "Inter", "Chordweave Music", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-chord: "Chordweave Serif", "Chordweave Music", Georgia, serif;
+  --font-mono: "JetBrains Mono", "Chordweave Music", ui-monospace, Menlo, monospace;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 15px;
+  --fs-xl: 20px;
+  /* kleinste Beschriftung (Taktnummern im Lineal) und große Akkordsymbole (Inspektor, Erkennung) */
+  --fs-2xs: 10px;
+  --fs-display-sm: 26px;
+  --fs-display: 32px;
+  --ctl-sm: 24px;
+  --ctl-md: 30px;
+  --ctl-lg: 38px;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --radius-lg: 10px;
+  --duration: 120ms;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  /* Helles Grau statt Weiß; Bernstein dunkler für Kontrast */
+  --bg: #dcdfe3;
+  --panel: #eceef1;
+  --panel-2: #f7f8f9;
+  --panel-3: #ffffff;
+  --field: #fbfbfc;
+  --border: #c5cad1;
+  --border-strong: #a6adb7;
+  --edge: rgba(255, 255, 255, 0.7);
+  --text: #1c1f24;
+  --muted: #535a64;
+  --accent: #a35d00;
+  --accent-hover: #8c5000;
+  --accent-text: #ffffff;
+  --accent-ink: #8a4d00;
+  --rec: #b82a24;
+  --rec-soft: #c76a65;
+  --key-change: #1f5bbd;
+  --meter-change: #9a4310;
+  --fn-t: #1b7543;
+  --fn-s: #875700;
+  --fn-d: #b32d27;
+  --fn-none: #535a64;
+  --friction: #b32d27;
+  --bass: #6447c4;
+  --bass-key-white: #6447c4;
+  --bass-key-black: #b598ff;
+  --cat-diatonic-bg: #dcf0e8;
+  --cat-diatonic-fg: #0b4d3e;
+  --cat-diatonic-line: #1d9e75;
+  --cat-borrowed-bg: #e8e6fb;
+  --cat-borrowed-fg: #3c3489;
+  --cat-borrowed-line: #7f77dd;
+  --cat-dominant-bg: #f8e6df;
+  --cat-dominant-fg: #712b13;
+  --cat-dominant-line: #d85a30;
+  --cat-chromatic-bg: #f4e8d2;
+  --cat-chromatic-fg: #5c3a08;
+  --cat-chromatic-line: #b58322;
+  --danger: #c62a2f;
+  --danger-soft: #b82e33;
+  /* Ocker, deutlich vom Bernstein-Akzent verschieden (ΔE ≥ 20) */
+  --warn: #7a6400;
+  --ok: #1d7448;
+  --fit-ok: #1f8a55;
+  --fit-near: #d4b400;
+  --fit-near-line: #8a7500;
+  --fit-off: #c62a2f;
+  --playhead: #1c1f24;
+  --backdrop: rgba(28, 31, 36, 0.38);
+  --shadow: rgba(28, 31, 36, 0.2);
+  --hover: rgba(0, 0, 0, 0.05);
+  --scroll-thumb: #b3b9c1;
+  --played-line: #0e7d87;
+  --key-white: #ffffff;
+  --key-black: #2a2d33;
+  --key-stroke: #9aa0aa;
+  --key-on: #b86e00;
+  --key-on-black: #e39a33;
+  --key-played: #8fd8de;
+  --key-played-line: #1b98a3;
+  --key-clash: #f28b82;
+  --key-clash-line: #a32020;
+  --key-clash-stroke: #c62a2f;
+  --key-label: #4a4f58;
+  color-scheme: light;
+}
+
+/* ---------- Grundlage ---------- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--fs-md) / 1.45 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+::selection { background: var(--accent-ring); color: var(--text); }
+
+/* Schlanke Scrollbalken (Chrome/Firefox: scrollbar-*, WebKit: Pseudo-Elemente) */
+* { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* Fokus sichtbar nur bei Tastaturbedienung, immer im Akzent */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Reiter und Reiterfelder liegen in scrollenden Leisten bzw. Bereichen: Ring nach innen, sonst abgeschnitten. */
+.tab:focus-visible, .tabs > .pill:focus-visible, [role="tabpanel"]:focus-visible { outline-offset: -2px; }
+
+/* ---------- Bedienelemente ---------- */
+button, select, input, textarea { font: inherit; color: inherit; }
+button, select {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background-color var(--duration), border-color var(--duration), color var(--duration);
+}
+button:hover:not(:disabled):not([aria-disabled="true"]), select:hover:not(:disabled) { background-color: var(--panel-3); border-color: var(--border-strong); }
+button:active:not(:disabled):not([aria-disabled="true"]) { background-color: var(--panel-2); }
+button:disabled, select:disabled, input:disabled { opacity: 0.45; cursor: default; }
+/* Knopf mit Symbol (und ggf. Text): Symbol mittig zur Schrift */
+button:has(> .icon) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+
+/* Auswahllisten mit eigenem Pfeil (aus Farbverläufen, folgt dem Theme) */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 24px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 13px) 52%, calc(100% - 9px) 52%;
+  background-size: 4px 4px, 4px 4px;
+  background-repeat: no-repeat;
+}
+select:hover:not(:disabled) {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text) 50%),
+    linear-gradient(135deg, var(--text) 50%, transparent 50%);
+}
+option, optgroup { background: var(--panel); color: var(--text); }
+
+/* Eingabefelder vertieft */
+input[type="text"], input[type="number"], input[type="search"], input:not([type]), textarea {
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px 6px;
+  transition: border-color var(--duration);
+}
+input[type="text"]:hover:not(:disabled), input[type="number"]:hover:not(:disabled), input[type="search"]:hover:not(:disabled),
+input:not([type]):hover:not(:disabled), textarea:hover:not(:disabled) { border-color: var(--border-strong); }
+input[type="number"] { width: 4.5em; font-variant-numeric: tabular-nums; }
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--accent); }
+input[type="checkbox"], input[type="radio"] { width: 14px; height: 14px; }
+
+/* Symbol-Knopf: quadratisch, Symbol zentriert, ohne Text (Beschriftung über title/aria-label) */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ctl-md);
+  height: var(--ctl-md);
+  padding: 0;
+  flex: none;
+}
+.icon-btn.sm { width: var(--ctl-sm); height: var(--ctl-sm); border-radius: var(--radius-sm); }
+.icon-btn.lg { width: var(--ctl-lg); height: var(--ctl-lg); }
+/* Schlicht: ohne Fläche und Rahmen (Schließen, Ausblenden) */
+.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.ghost:hover:not(:disabled):not([aria-disabled="true"]) { background-color: var(--hover); border-color: transparent; color: var(--text); }
+
+/* Primärknopf: Bernstein */
+.primary, button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+.primary:hover:not(:disabled), button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+/* Umschalter (Pille) und Gruppe von Umschaltern als Segment-Leiste */
+.pill { padding: 3px 9px; font-size: var(--fs-sm); color: var(--muted); }
+.pill:hover:not(:disabled) { color: var(--text); }
+.pill.on, .pill[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent-ring); color: var(--accent-ink); }
+.pill.on:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent-ink); }
+.pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px;
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.pills > .pill { border-color: transparent; background: transparent; border-radius: var(--radius-sm); padding: 2px 8px; }
+.pills > .pill:hover:not(:disabled) { background: var(--hover); border-color: transparent; }
+.pills > .pill.on, .pills > .pill[aria-pressed="true"], .pills > .pill.on:hover:not(:disabled) { background: var(--panel-3); border-color: var(--border-strong); color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
+
+/* Reiterleiste: Unterstrich im Akzent; die Pillen-Reiter (Seitenleiste, Vorlagen) sehen gleich aus */
+.tabbar, .tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 2px;
+  border-bottom: 1px solid var(--border);
+}
+.tab, .tabs > .pill {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  margin-bottom: -1px;
+  padding: 6px 7px 5px;
+  font-size: var(--fs-md);
+  font-weight: 500;
+  white-space: nowrap;
+  flex: none;
+  color: var(--muted);
+}
+.tab:hover:not(:disabled), .tabs > .pill:hover:not(:disabled) { background: var(--hover); color: var(--text); border-color: transparent; }
+.tab[aria-selected="true"], .tabs > .pill[aria-selected="true"], .tabs > .pill.on {
+  background: transparent;
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  box-shadow: none;
+}
+
+/* ---------- Flächen ---------- */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 1px 0 var(--edge);
+  padding: var(--sp-3);
+  min-width: 0;
+}
+.panel h2 { font-size: var(--fs-sm); font-weight: 600; color: var(--muted); letter-spacing: 0.01em; margin: 0 0 var(--sp-2); }
+
+/* Kategorien der Akkorde (Palette, Timeline, Vorschläge). Hover kräftiger nur auf Palette-Kacheln und Vorschlägen –
+   im Quintenzirkel bleibt das Feld dezent (eigene Hover-Regel). */
+.cat-diatonic { background: var(--cat-diatonic-bg); color: var(--cat-diatonic-fg); border-color: var(--cat-diatonic-line); }
+.cat-borrowed { background: var(--cat-borrowed-bg); color: var(--cat-borrowed-fg); border-color: var(--cat-borrowed-line); }
+.cat-dominant { background: var(--cat-dominant-bg); color: var(--cat-dominant-fg); border-color: var(--cat-dominant-line); }
+.cat-chromatic { background: var(--cat-chromatic-bg); color: var(--cat-chromatic-fg); border-color: var(--cat-chromatic-line); }
+button:is(.chip, .entry).cat-diatonic:hover:not(:disabled) { background: color-mix(in srgb, var(--cat-diatonic-bg), var(--cat-diatonic-line) 18%); border-color: var(--cat-diatonic-fg); }
+button:is(.chip, .entry).cat-borrowed:hover:not(:disabled) { background: color-mix(in srgb, var(--cat-borrowed-bg), var(--cat-borrowed-line) 18%); border-color: var(--cat-borrowed-fg); }
+button:is(.chip, .entry).cat-dominant:hover:not(:disabled) { background: color-mix(in srgb, var(--cat-dominant-bg), var(--cat-dominant-line) 18%); border-color: var(--cat-dominant-fg); }
+button:is(.chip, .entry).cat-chromatic:hover:not(:disabled) { background: color-mix(in srgb, var(--cat-chromatic-bg), var(--cat-chromatic-line) 18%); border-color: var(--cat-chromatic-fg); }
+
+/* Funktionen T/S/D als Textfarbe */
+.fn-T { color: var(--fn-t); }
+.fn-S { color: var(--fn-s); }
+.fn-D { color: var(--fn-d); }
+
+/* ---------- Dialoge (gemeinsamer Rahmen: Abdunkelung, Fläche, Titel, Fußzeile mit Primärknopf rechts) ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-4);
+  background: var(--backdrop);
+}
+.backdrop > .dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: var(--sp-4);
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 64px var(--shadow), inset 0 1px 0 var(--edge);
+}
+.backdrop > .dialog:focus { outline: none; }
+.dialog > .title { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); margin: -4px -6px 0 0; }
+.dialog > .title h2 { margin: 0; font-size: var(--fs-lg); font-weight: 600; color: var(--text); }
+.dialog fieldset { border: 1px solid var(--border); border-radius: var(--radius); margin: 0; padding: var(--sp-2) var(--sp-3) var(--sp-3); }
+.dialog legend { color: var(--muted); font-size: var(--fs-sm); padding: 0 var(--sp-1); }
+.dialog > .actions, .dialog > form > .actions, .dialog > .footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--sp-2);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Schwebende Fenster: Popover, Rechtsklick-Menüs, Rufzeichen (Aussehen; Verhalten in den Komponenten) ----
+   Ein Aussehen für alle: Erhöhung, kräftiger Rand, großer Radius, ein Schatten. */
+.floating, [role="menu"] {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px var(--shadow), inset 0 1px 0 var(--edge);
+}
+[role="menu"] {
+  padding: var(--sp-1);
+  font-size: var(--fs-md);
+}
+[role="menu"]:focus { outline: none; }
+[role="menu"] [role="menuitem"] {
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  text-align: left;
+  white-space: nowrap;
+  width: 100%;
+}
+[role="menu"] [role="menuitem"]:hover:not(:disabled), [role="menu"] [role="menuitem"]:focus-visible {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+/* Tastatur: Ring im Akzent zusätzlich zur Tönung (Hover bleibt nur getönt) */
+[role="menu"] [role="menuitem"]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* Bildschirmleser-Text */
+.sr-only, .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration: 0ms; }
+}
+
+/* ---------- Kopfleiste und Transportzeile mit Eingabe ---------- */
+/* Popover-Knopf mit Beschriftung (Kopfleiste, Transport) */
+.bar-menu { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.bar-menu[aria-expanded="true"] { background-color: var(--panel-3); border-color: var(--border-strong); color: var(--text); }
+/* Wert-Feld mit ▾ wie eine Auswahlliste (Tonart, Taktart) */
+.bar-menu.field { background: var(--field); border-color: var(--border); padding: 3px 8px 3px 10px; font-size: var(--fs-md); }
+.bar-menu.field .value { font-weight: 600; }
+.bar-menu.field.meter .value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+/* Inhalt der Popover */
+.menu-col { display: flex; flex-direction: column; gap: var(--sp-2); font-size: var(--fs-md); }
+.menu-title { font-size: var(--fs-sm); color: var(--muted); font-weight: 600; }
+.menu-label { font-size: var(--fs-sm); color: var(--muted); }
+.menu-hint { font-size: var(--fs-sm); color: var(--muted); }
+.menu-hint.warn { color: var(--warn); }
+.menu-hint.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.menu-field { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-sm); color: var(--muted); }
+.menu-field > select, .menu-field > input[type="range"] { width: 100%; }
+.menu-check { display: flex; align-items: center; gap: var(--sp-2); color: var(--text); font-size: var(--fs-md); cursor: pointer; }
+.menu-sec { display: flex; flex-direction: column; gap: var(--sp-2); border: 1px solid var(--border); border-radius: var(--radius); margin: 0; padding: var(--sp-1) var(--sp-2) var(--sp-2); min-width: 0; }
+.menu-sec > legend { color: var(--muted); font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 var(--sp-1); }
+.menu-sec:disabled { opacity: 0.55; }
+.menu-row { display: flex; justify-content: space-between; gap: var(--sp-4); background: transparent; border-color: transparent; text-align: left; }
+.menu-row:hover:not(:disabled) { background: var(--hover); border-color: transparent; }
+.menu-row kbd { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--muted); }
+/* Ampel der Erkennung (Live-Gruppe, Details) */
+.fit-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; border: 1px solid var(--border-strong); }
+.fit-dot.match { background: var(--fit-ok); border-color: var(--fit-ok); }
+.fit-dot.fits { background: var(--fit-near); border-color: var(--fit-near-line); }
+.fit-dot.clash { background: var(--fit-off); border-color: var(--fit-off); }
+/* Stufe „schmal“ (Fensterbreite < 1000 wie `widthTier`): Beschriftungen der Kopfleiste werden zu Symbolen; der Name
+   steht weiter in aria-label und title der Knöpfe (die Transportzeile richtet sich nach ihrer eigenen Breite). */
+@media (max-width: 999.98px) {
+  .head .lbl { display: none; }
+}
+
+/* Gesperrt an einer Grenze, aber fokussierbar (Zoom − / +, Lage − / +): sieht aus wie `disabled`. */
+button[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+/* Zahlenfeld ohne die Pfeile des Browsers (eigene − / + daneben; Transponieren-Fenster) – ↑/↓ wirken weiter. */
+input.no-spin { -moz-appearance: textfield; appearance: textfield; }
+input.no-spin::-webkit-inner-spin-button, input.no-spin::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }

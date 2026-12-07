@@ -1,0 +1,5 @@
+# Zeilenenden: im Repository und im Arbeitsordner LF (auch beim Windows-Build per Workflow; Tests lesen Quellen roh).
+* text=auto eol=lf
+*.png binary
+*.icns binary
+*.ico binary

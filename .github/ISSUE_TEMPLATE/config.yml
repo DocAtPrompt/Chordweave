@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Try Chordweave in your browser · Chordweave im Browser ausprobieren
+    url: https://docatprompt.github.io/Chordweave/
+    about: Check whether the problem also occurs in the current web version. · Prüfen, ob der Fehler auch in der aktuellen Web-Fassung auftritt.
